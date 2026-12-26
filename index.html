@@ -24,127 +24,11 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="css/all.min.css">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        royal: {
-                            900: '#2a0202', // Darker Maroon for depth
-                            800: '#4a0404',
-                            700: '#630808',
-                            100: '#f9ebeb'
-                        },
-                        gold: {
-                            400: '#d4af37',
-                            500: '#c5a028',
-                            600: '#b08d20',
-                            glow: '#fadd80'
-                        },
-                        cream: '#fffdd0',
-                    },
-                    fontFamily: {
-                        script: ['Great Vibes', 'cursive'],
-                        serif: ['Playfair Display', 'serif'],
-                        sans: ['Lato', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
 
-    <style>
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #2a0202;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #d4af37;
-            border-radius: 4px;
-        }
-
-        /* Ambient Floating Particles */
-        .particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0;
-        }
-
-        .petal {
-            position: fixed;
-            pointer-events: none;
-            z-index: 50;
-            background-size: contain;
-            background-repeat: no-repeat;
-            opacity: 0.8;
-            will-change: transform;
-        }
-
-        /* Utilities */
-        .text-shadow-gold {
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
-        }
-
-        /* Mandala Spin Animation */
-        @keyframes spin-slow {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .animate-spin-slow {
-            animation: spin-slow 60s linear infinite;
-        }
-
-        /* === ULTRA REALISTIC CURTAIN STYLES === */
-        .curtain-container {
-            perspective: 1000px;
-            /* Adds depth for the 3D skew effect */
-        }
-
-        .curtain-panel {
-            /* Realistic Velvet Texture using gradients for folds */
-            background-color: #4a0404;
-            background-image:
-                /* Deep shadows for folds */
-                repeating-linear-gradient(90deg,
-                    rgba(0, 0, 0, 0.5) 0%,
-                    rgba(0, 0, 0, 0.1) 15%,
-                    rgba(255, 255, 255, 0.05) 25%,
-                    /* Highlight */
-                    rgba(0, 0, 0, 0.1) 35%,
-                    rgba(0, 0, 0, 0.5) 50%),
-                /* Subtle pattern texture */
-                url('images/arabesque.png');
-            background-size: 100% 100%, 200px 200px;
-            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
-            transform-origin: top center;
-            will-change: transform;
-        }
-
-        .curtain-hem {
-            /* Ornate Gold Border */
-            background: linear-gradient(to bottom, #b08d20, #fadd80, #b08d20);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
-        }
-
-        /* Central Glow Effect behind curtains */
-        .stage-glow {
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, rgba(74, 4, 4, 0) 70%);
-            mix-blend-mode: screen;
-            opacity: 0;
-        }
-    </style>
+    <!-- Tailwind Config -->
+    <script src="js/tailwind-config.js"></script>
 </head>
 
 <body class="bg-royal-900 text-cream overflow-x-hidden selection:bg-gold-500 selection:text-royal-900">
@@ -192,10 +76,12 @@
             class="absolute inset-0 flex flex-col items-center justify-center z-[101] text-center px-4">
             <div
                 class="relative p-10 border-4 border-double border-gold-500/50 bg-black/30 backdrop-blur-sm rounded-lg shadow-2xl transform transition-transform hover:scale-105 duration-700">
-                <h2 class="font-script text-gold-400 text-4xl md:text-6xl mb-4 entry-text">You Are Invited</h2>
+                <h2 class="font-serif text-gold-400 text-4xl md:text-6xl mb-4 entry-text">You Are Invited</h2>
                 <h1
                     class="font-serif text-white text-5xl md:text-8xl font-bold mb-8 entry-text tracking-wider drop-shadow-lg">
-                    Amar & Sneha</h1>
+                    Amar <span
+                        class="block md:inline text-gold-400 font-script font-normal text-4xl md:text-6xl my-1 md:my-0 md:mx-3">Weds</span>
+                    Sneha</h1>
 
                 <button id="openBtn"
                     class="group relative px-10 py-5 bg-royal-900 border border-gold-500 text-gold-500 font-serif text-xl tracking-widest uppercase overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.6)]">
@@ -216,7 +102,7 @@
     <main id="mainContent" class="opacity-0 filter blur-xl">
 
         <!-- Hero Section -->
-        <section class="min-h-screen relative flex flex-col items-center justify-center overflow-hidden">
+        <section class="min-h-screen relative flex flex-col items-center justify-center overflow-hidden pb-20">
             <!-- Background Parallax -->
             <div class="absolute inset-0 z-0">
                 <img src="01.jpg" class="w-full h-full object-cover opacity-30 scale-110 parallax-bg"
@@ -225,7 +111,7 @@
             </div>
 
             <!-- Content -->
-            <div class="relative z-10 text-center px-4 mt-20">
+            <div class="relative z-10 text-center px-4 mt-12">
                 <div class="gsap-hero-reveal transform translate-y-10 opacity-0">
                     <img src="images/250px-Om_symbol.svg.png"
                         class="w-16 h-16 mx-auto mb-6 opacity-80 invert filter drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]"
@@ -233,7 +119,7 @@
                 </div>
 
                 <p
-                    class="gsap-hero-reveal font-serif text-gold-400 tracking-[0.3em] uppercase mb-4 transform translate-y-10 opacity-0">
+                    class="gsap-hero-reveal font-serif text-gold-400 tracking-[0.3em] uppercase mb-8 md:mb-10 transform translate-y-10 opacity-0">
                     Together with our families</p>
 
                 <h1
@@ -252,10 +138,10 @@
                     </div>
                     <div class="mt-4 font-sans text-gold-300 tracking-wide">Varanasi, Uttar Pradesh</div>
                 </div>
+            </div>
 
-                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-                    <i class="fas fa-chevron-down text-gold-500 text-2xl"></i>
-                </div>
+            <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+                <i class="fas fa-chevron-down text-gold-500 text-2xl"></i>
             </div>
         </section>
 
@@ -280,7 +166,7 @@
                             </div>
                             <div class="absolute inset-0 border-4 border-royal-900 rounded-full transform -rotate-12">
                             </div>
-                            <img src="https://i.ibb.co/TD9gXztx/01.jpg"
+                            <img src="images/DSC_3839.JPG"
                                 class="w-full h-full object-cover rounded-full shadow-xl grayscale hover:grayscale-0 transition-all duration-500"
                                 alt="Groom">
                         </div>
@@ -301,7 +187,7 @@
                             </div>
                             <div class="absolute inset-0 border-4 border-royal-900 rounded-full transform rotate-12">
                             </div>
-                            <img src="https://i.ibb.co/PG1J9126/2.jpg"
+                            <img src="images/DSC_3668.JPG"
                                 class="w-full h-full object-cover rounded-full shadow-xl grayscale hover:grayscale-0 transition-all duration-500"
                                 alt="Bride">
                         </div>
@@ -314,6 +200,44 @@
                 <!-- Typewriter Text -->
                 <div class="mt-16 text-center max-w-2xl mx-auto">
                     <p id="storyTypewriter" class="font-serif text-xl md:text-2xl text-royal-800 leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-24 bg-royal-900 relative overflow-hidden border-b border-gold-500/20">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-14">
+                    <h2 class="font-serif text-4xl md:text-5xl text-gold-400 mb-3 section-title opacity-0">Captured
+                        Moments</h2>
+                    <p class="font-sans text-cream/70">A glimpse of our celebrations</p>
+                </div>
+
+                <!-- Interactive Tap-to-Open Gallery Card -->
+                <div id="openGalleryCard"
+                    class="gallery-card opacity-0 transform translate-y-10 max-w-lg mx-auto cursor-pointer group">
+                    <div
+                        class="relative bg-royal-800/90 border border-gold-500/40 rounded-2xl p-8 md:p-10 text-center shadow-2xl hover:border-gold-400 transition-all duration-500 hover:shadow-[0_0_40px_rgba(212,175,55,0.25)]">
+
+                        <!-- Fanned Photo Stack Preview -->
+                        <div class="relative h-56 w-64 mx-auto mb-8 flex items-center justify-center">
+                            <img src="images/DSC_4014.JPG" alt="Gallery Preview 1"
+                                class="gallery-stack-left absolute w-44 h-52 object-cover rounded-xl border-2 border-gold-400/70 shadow-xl transform -rotate-12 -translate-x-8 transition-transform duration-500">
+                            <img src="images/DSC_4075.JPG" alt="Gallery Preview 2"
+                                class="gallery-stack-right absolute w-44 h-52 object-cover rounded-xl border-2 border-gold-400/70 shadow-xl transform rotate-12 translate-x-8 transition-transform duration-500">
+                            <img src="images/DSC_4045.JPG" alt="Gallery Preview 3"
+                                class="gallery-stack-center relative z-10 w-48 h-56 object-cover rounded-xl border-2 border-gold-400 shadow-2xl transition-transform duration-500">
+                        </div>
+
+                        <h3 class="font-script text-4xl text-gold-400 mb-2">Reception &amp; Memories</h3>
+                        <p class="font-sans text-sm text-cream/75 mb-6">6 handpicked moments from our journey together</p>
+
+                        <span
+                            class="inline-flex items-center gap-3 px-7 py-3 rounded-full bg-gold-500 text-royal-900 font-serif font-bold text-sm uppercase tracking-widest shadow-lg group-hover:bg-cream transition-colors duration-300">
+                            <i class="fas fa-images"></i>
+                            <span>Tap to See Gallery</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -339,8 +263,8 @@
                         <div
                             class="w-full md:w-[45%] mb-8 md:mb-0 text-left md:text-right pr-0 md:pr-12 pl-12 md:pl-0 order-1">
                             <h3 class="font-serif text-3xl text-gold-400 mb-2">Haldi Ceremony</h3>
-                            <p class="font-sans text-gold-200 text-lg mb-1">February 20, 2027 | 11:00 AM</p>
-                            <p class="text-cream opacity-80 text-sm">Dream Palace</p>
+                            <p class="font-sans text-gold-200 text-lg mb-1">February 20, 2027 | 04:00 PM</p>
+                            <p class="text-cream opacity-80 text-sm">Parajanpur, Varanasi</p>
                             <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">Turmeric & Blessings</p>
                         </div>
                         <div
@@ -374,8 +298,8 @@
                         </div>
                         <div class="w-full md:w-[45%] mb-8 md:mb-0 text-left pl-12 order-1 md:order-3">
                             <h3 class="font-serif text-3xl text-gold-400 mb-2">Mehendi Ceremony</h3>
-                            <p class="font-sans text-gold-200 text-lg mb-1">February 21, 2027 | 11:00 AM</p>
-                            <p class="text-cream opacity-80 text-sm">Gonda, The Lova Tepra</p>
+                            <p class="font-sans text-gold-200 text-lg mb-1">February 21, 2027 | 04:00 PM</p>
+                            <p class="text-cream opacity-80 text-sm">Parajanpur, Varanasi</p>
                             <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">Henna & Folk Songs</p>
                         </div>
                     </div>
@@ -386,7 +310,7 @@
                             class="w-full md:w-[45%] mb-8 md:mb-0 text-left md:text-right pr-0 md:pr-12 pl-12 md:pl-0 order-1">
                             <h3 class="font-serif text-4xl text-white mb-2">The Marriage</h3>
                             <p class="font-sans text-gold-300 text-lg mb-1">February 22, 2027 | 7:00 PM</p>
-                            <p class="text-cream opacity-80 text-sm">Dream Palace</p>
+                            <p class="text-cream opacity-80 text-sm">Gorai Bazar, Varanasi</p>
                             <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">Baraat & Pheras</p>
                         </div>
                         <div
@@ -420,8 +344,8 @@
                         </div>
                         <div class="w-full md:w-[45%] mb-8 md:mb-0 text-left pl-12 order-1 md:order-3">
                             <h3 class="font-serif text-3xl text-gold-400 mb-2">The Reception</h3>
-                            <p class="font-sans text-gold-200 text-lg mb-1">February 24, 2027 | 7:00 PM</p>
-                            <p class="text-cream opacity-80 text-sm">Dream Palace</p>
+                            <p class="font-sans text-gold-200 text-lg mb-1">February 24, 2027 | 05:00 PM</p>
+                            <p class="text-cream opacity-80 text-sm">Parajanpur, Varanasi</p>
                             <p class="text-xs text-gold-500 mt-2 uppercase tracking-widest">Dinner & Celebration</p>
                         </div>
                     </div>
@@ -430,54 +354,62 @@
             </div>
         </section>
 
-        <!-- Family & Venue Section (Grid) -->
+        <!-- Venues Section -->
         <section class="py-24 bg-cream text-royal-900">
-            <div class="container mx-auto px-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="container mx-auto px-6 max-w-5xl">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-4xl md:text-5xl text-royal-900 mb-4 section-title opacity-0">
+                        Venues Location</h2>
+                    <div class="w-24 h-1 bg-gold-500 mx-auto rounded-full"></div>
+                </div>
 
-                    <!-- Family -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+                    <!-- Marriage Venue Card -->
                     <div class="venue-card opacity-0 transform translate-y-10">
-                        <div class="text-center border-4 border-double border-gold-500 p-10 h-full relative">
-                            <div class="absolute top-0 left-0 text-gold-500 text-4xl -mt-6 -ml-4"><i
-                                    class="fas fa-crown"></i></div>
-                            <h2 class="font-serif text-3xl mb-8">Blessings From</h2>
-
-                            <div class="mb-8">
-                                <h3 class="font-bold uppercase tracking-widest text-sm mb-2 text-gold-600">Groom's
-                                    Parents</h3>
-                                <p class="font-serif text-xl">Mr. Prakash Dubey & Mrs. Kalpna Dubey</p>
+                        <div
+                            class="h-full bg-white rounded-2xl shadow-xl border border-gold-400/40 overflow-hidden flex flex-col justify-between hover:shadow-2xl hover:border-gold-500 transition-all duration-300">
+                            <div class="h-2 bg-gradient-to-r from-royal-900 via-gold-500 to-royal-900"></div>
+                            <div class="p-8 md:p-10 text-center flex-1 flex flex-col items-center justify-center">
+                                <div
+                                    class="w-16 h-16 rounded-full bg-royal-900 text-gold-400 flex items-center justify-center text-2xl mb-6 shadow-md ring-4 ring-gold-400/30">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600 mb-2">February
+                                    22, 2027 | 7:00 PM</span>
+                                <h3 class="font-serif text-3xl text-royal-900 mb-4">Marriage Venue</h3>
+                                <div class="w-12 h-0.5 bg-gold-400/60 mx-auto mb-5"></div>
+                                <p class="font-serif text-xl text-royal-800 mb-2">Gorai Bazar, Varanasi</p>
+                                <p class="font-sans text-sm text-gray-600 mb-8">Join us for Baraat, Pheras &amp; Wedding
+                                    Ceremony</p>
+                                <a href="https://maps.app.goo.gl/2WQzM2tAq67K7RdY6" target="_blank"
+                                    class="inline-flex items-center gap-2 bg-royal-900 text-gold-400 px-7 py-3 rounded-full hover:bg-gold-500 hover:text-royal-900 transition-colors uppercase text-xs tracking-widest font-bold shadow-md">
+                                    <i class="fas fa-map-marker-alt"></i> Get Directions
+                                </a>
                             </div>
-
-                            <div class="mb-8">
-                                <h3 class="font-bold uppercase tracking-widest text-sm mb-2 text-gold-600">Bride's
-                                    Parents</h3>
-                                <p class="font-serif text-xl">Mr. Vikram & Mrs. Anjali </p>
-                            </div>
-
-                            <p class="font-script text-2xl text-gold-600 mt-8">And Grandparents</p>
                         </div>
                     </div>
 
-                    <!-- Venue Map -->
-                    <div class="venue-card opacity-0 transform translate-y-10 delay-200">
-                        <div class="h-full bg-white shadow-xl p-4 border border-gold-200 rounded-lg">
-                            <h2 class="font-serif text-2xl text-center mb-4 text-royal-900">The Royal Venue</h2>
-                            <!-- Interactive Map Placeholder -->
-                            <div class="w-full h-64 bg-gray-200 mb-4 relative overflow-hidden group rounded">
-                                <iframe
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2806.7669582232747!2d81.96758757422964!3d27.117543251260255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3999f1eed8f40a55%3A0x892be076cb8c3bc1!2sDream%20Palace%20Marriage%20Hall!5e1!3m2!1sen!2sin!4v1779167263755!5m2!1sen!2sin"
-                                    width="100%" height="100%" style="border:0;" allowfullscreen=""
-                                    loading="lazy"></iframe>
+                    <!-- Reception Venue Card -->
+                    <div class="venue-card opacity-0 transform translate-y-10">
+                        <div
+                            class="h-full bg-white rounded-2xl shadow-xl border border-gold-400/40 overflow-hidden flex flex-col justify-between hover:shadow-2xl hover:border-gold-500 transition-all duration-300">
+                            <div class="h-2 bg-gradient-to-r from-royal-900 via-gold-500 to-royal-900"></div>
+                            <div class="p-8 md:p-10 text-center flex-1 flex flex-col items-center justify-center">
                                 <div
-                                    class="absolute inset-0 bg-gold-500/10 pointer-events-none group-hover:bg-transparent transition-colors">
+                                    class="w-16 h-16 rounded-full bg-royal-900 text-gold-400 flex items-center justify-center text-2xl mb-6 shadow-md ring-4 ring-gold-400/30">
+                                    <i class="fas fa-glass-cheers"></i>
                                 </div>
-                            </div>
-
-                            <div class="text-center">
-                                <p class="font-serif text-lg mb-4">The Dream Palace, Gonda</p>
-                                <a href="https://maps.google.com" target="_blank"
-                                    class="inline-block bg-royal-900 text-gold-500 px-6 py-2 rounded-full hover:bg-gold-500 hover:text-royal-900 transition-colors uppercase text-sm tracking-wider font-bold">
-                                    <i class="fas fa-location-arrow mr-2"></i> Get Directions
+                                <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold-600 mb-2">February
+                                    24, 2027 | 5:00 PM</span>
+                                <h3 class="font-serif text-3xl text-royal-900 mb-4">Reception Venue</h3>
+                                <div class="w-12 h-0.5 bg-gold-400/60 mx-auto mb-5"></div>
+                                <p class="font-serif text-xl text-royal-800 mb-2">Parajanpur, Varanasi</p>
+                                <p class="font-sans text-sm text-gray-600 mb-8">Join us for Dinner, Music &amp;
+                                    Celebration</p>
+                                <a href="https://maps.app.goo.gl/2WQzM2tAq67K7RdY6" target="_blank"
+                                    class="inline-flex items-center gap-2 bg-royal-900 text-gold-400 px-7 py-3 rounded-full hover:bg-gold-500 hover:text-royal-900 transition-colors uppercase text-xs tracking-widest font-bold shadow-md">
+                                    <i class="fas fa-map-marker-alt"></i> Get Directions
                                 </a>
                             </div>
                         </div>
@@ -493,255 +425,38 @@
         </footer>
     </main>
 
-    <script>
-        // ==================== GSAP ANIMATIONS ====================
-        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+    <!-- Gallery Lightbox Modal -->
+    <div id="galleryModal"
+        class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <button id="closeGalleryBtn" aria-label="Close gallery"
+            class="absolute top-5 right-5 z-20 w-11 h-11 rounded-full bg-royal-800 border border-gold-500/60 text-gold-400 hover:bg-gold-500 hover:text-royal-900 transition-colors flex items-center justify-center text-lg">
+            <i class="fas fa-times"></i>
+        </button>
 
-        // --- PARTICLE SYSTEMS ---
+        <div id="galleryModalBox" class="relative w-full max-w-4xl flex flex-col items-center">
+            <div class="relative w-full flex items-center justify-center">
+                <button id="prevGalleryBtn" aria-label="Previous photo"
+                    class="absolute left-2 md:-left-14 z-10 w-11 h-11 rounded-full bg-royal-900/80 border border-gold-500/60 text-gold-400 hover:bg-gold-500 hover:text-royal-900 transition-colors flex items-center justify-center">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
 
-        function createParticles() {
-            const container = document.body;
-            const particleCount = 30;
+                <img id="galleryMainImg" src="images/DSC_4014.JPG" alt="Wedding Gallery Photo"
+                    class="max-h-[70vh] w-auto max-w-full object-contain rounded-xl border-2 border-gold-500/50 shadow-2xl">
 
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('particle');
+                <button id="nextGalleryBtn" aria-label="Next photo"
+                    class="absolute right-2 md:-right-14 z-10 w-11 h-11 rounded-full bg-royal-900/80 border border-gold-500/60 text-gold-400 hover:bg-gold-500 hover:text-royal-900 transition-colors flex items-center justify-center">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
 
-                const size = Math.random() * 4 + 1;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.background = '#d4af37';
-                particle.style.borderRadius = '50%';
-                particle.style.left = `${Math.random() * 100}vw`;
-                particle.style.top = `${Math.random() * 100}vh`;
+            <p id="galleryCounter" class="mt-4 font-serif text-gold-400 tracking-widest text-sm">1 / 6</p>
 
-                container.appendChild(particle);
+            <div id="galleryThumbs" class="mt-4 flex flex-wrap justify-center gap-2.5 max-w-full"></div>
+        </div>
+    </div>
 
-                gsap.to(particle, {
-                    y: -100 - Math.random() * 200,
-                    x: Math.random() * 50 - 25,
-                    opacity: Math.random() * 0.5 + 0.2,
-                    duration: Math.random() * 5 + 5,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "sine.inOut",
-                    delay: Math.random() * 5
-                });
-            }
-        }
-
-        function createPetals() {
-            const container = document.body;
-            const petalCount = 20;
-            const petalSVG = "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAgMzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTE1LDBDNSwxMCwwLDIwLDE1LDMwQzMwLDIwLDI1LDEwLDE1LDB6IiBmaWxsPSIjZmZjMGNiIiBvcGFjaXR5PSIwLjYiLz48L3N2Zz4=";
-
-            for (let i = 0; i < petalCount; i++) {
-                const petal = document.createElement('div');
-                petal.classList.add('petal');
-                petal.style.backgroundImage = `url('${petalSVG}')`;
-
-                const size = Math.random() * 20 + 10;
-                petal.style.width = `${size}px`;
-                petal.style.height = `${size}px`;
-                petal.style.left = `${Math.random() * 100}vw`;
-                petal.style.top = `-50px`;
-
-                container.appendChild(petal);
-
-                // Add falling animation immediately when called
-                gsap.to(petal, {
-                    y: '110vh',
-                    x: `+=${Math.random() * 100 - 50}`,
-                    rotation: Math.random() * 360 + 360,
-                    duration: Math.random() * 5 + 8, // Vary speed
-                    repeat: -1,
-                    ease: "none",
-                    delay: Math.random() * 5
-                });
-            }
-        }
-
-        // --- ENTRY SEQUENCE ---
-
-        const openBtn = document.getElementById('openBtn');
-        const curtainLayer = document.getElementById('curtainLayer');
-        const mainContent = document.getElementById('mainContent');
-        const audio = document.getElementById('weddingMusic');
-        const musicControl = document.getElementById('musicControl');
-        const musicIcon = document.getElementById('musicIcon');
-        let isPlaying = false;
-
-        // Intro Animation for Button
-        gsap.to(".entry-text", {
-            y: 0,
-            opacity: 1,
-            stagger: 0.2,
-            duration: 1,
-            ease: "power3.out",
-            delay: 0.5
-        });
-
-        // Open Interaction
-        openBtn.addEventListener('click', () => {
-            // 1. Play Music
-            audio.volume = 0.5;
-            audio.play().then(() => {
-                isPlaying = true;
-                musicControl.classList.remove('hidden');
-            }).catch(e => console.log("Audio play failed", e));
-
-            // GSAP Timeline for Realistic Opening
-            const openTl = gsap.timeline({
-                onComplete: () => {
-                    curtainLayer.style.display = 'none';
-                }
-            });
-
-            // A. Fade out button container
-            openTl.to("#entryContent", { opacity: 0, duration: 0.5, ease: "power2.out" });
-
-            // B. Ignite the glow
-            openTl.to("#centerGlow", { opacity: 0.8, duration: 1, scale: 1.5 }, "<");
-
-            // C. Realistic Curtain Pull (Skew + Scale + Move)
-            // Left Curtain
-            openTl.to(".curtain-left", {
-                xPercent: -100,
-                skewX: 10, // Simulate drag force
-                scaleX: 0.9, // Fabric compression
-                duration: 2.5,
-                ease: "power4.inOut"
-            }, "open");
-
-            // Right Curtain
-            openTl.to(".curtain-right", {
-                xPercent: 100,
-                skewX: -10, // Simulate drag force
-                scaleX: 0.9,
-                duration: 2.5,
-                ease: "power4.inOut"
-            }, "open");
-
-            // D. Reveal Main Content (Blur Focus)
-            openTl.to("#mainContent", {
-                opacity: 1,
-                filter: "blur(0px)",
-                duration: 2.5,
-                ease: "power2.out"
-            }, "-=2.0");
-
-            // E. Reset Curtain Props (optional, cleanup)
-            openTl.set(".curtain-panel", { skewX: 0, scaleX: 1 });
-
-            // Start ambient effects
-            createParticles();
-            createPetals();
-            runHeroAnimations();
-        });
-
-        // Music Toggle
-        musicControl.addEventListener('click', () => {
-            if (isPlaying) {
-                audio.pause();
-                musicIcon.classList.remove('fa-music');
-                musicIcon.classList.add('fa-volume-mute');
-                musicControl.classList.remove('animate-pulse');
-            } else {
-                audio.play();
-                musicIcon.classList.add('fa-music');
-                musicIcon.classList.remove('fa-volume-mute');
-                musicControl.classList.add('animate-pulse');
-            }
-            isPlaying = !isPlaying;
-        });
-
-        // --- SCROLL ANIMATIONS ---
-
-        function runHeroAnimations() {
-            // Hero Elements Reveal
-            gsap.to(".gsap-hero-reveal", {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1.5,
-                ease: "power3.out",
-                delay: 0.5
-            });
-
-            // Parallax Background
-            gsap.to(".parallax-bg", {
-                scrollTrigger: {
-                    trigger: "body",
-                    start: "top top",
-                    end: "bottom top",
-                    scrub: true
-                },
-                y: 200,
-                scale: 1
-            });
-        }
-
-        // Rest of scroll animations
-        gsap.to(".section-title", {
-            scrollTrigger: { trigger: ".section-title", start: "top 80%" },
-            opacity: 1, y: 0, duration: 1
-        });
-
-        gsap.to(".couple-card", {
-            scrollTrigger: { trigger: ".couple-card", start: "top 75%" },
-            x: 0, opacity: 1, stagger: 0.3, duration: 1, ease: "back.out(1.7)"
-        });
-
-        ScrollTrigger.create({
-            trigger: "#storyTypewriter",
-            start: "top 80%",
-            onEnter: () => {
-                gsap.to("#storyTypewriter", {
-                    text: {
-                        value: "Love is not just about finding the right person, but creating the right relationship. It's not about how much love you have in the beginning but how much love you build until the end. We are starting our forever, and we want you to be part of it."
-                    },
-                    duration: 6,
-                    ease: "none"
-                });
-            }
-        });
-
-        gsap.from(".timeline-line", {
-            scrollTrigger: {
-                trigger: ".timeline-item",
-                start: "top 70%",
-                end: "bottom 20%",
-                scrub: 1
-            },
-            scaleY: 0,
-            transformOrigin: "top center",
-            ease: "none"
-        });
-
-        gsap.utils.toArray(".timeline-item").forEach((item, i) => {
-            gsap.from(item, {
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 85%"
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                delay: i * 0.1
-            });
-        });
-
-        gsap.utils.toArray(".venue-card").forEach((card) => {
-            gsap.to(card, {
-                scrollTrigger: { trigger: card, start: "top 85%" },
-                y: 0, opacity: 1, duration: 1, ease: "power2.out"
-            });
-        });
-
-    </script>
-
-
-
+    <!-- Main Script -->
+    <script src="js/main.js"></script>
 </body>
 
 </html>
