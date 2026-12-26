@@ -17,7 +17,7 @@ tailwind.config = {
                 cream: '#fffdd0',
             },
             fontFamily: {
-                script: ['Great Vibes', 'cursive'],
+                script: ['Dancing Script', 'cursive'],
                 serif: ['Playfair Display', 'serif'],
                 sans: ['Lato', 'sans-serif'],
             },
