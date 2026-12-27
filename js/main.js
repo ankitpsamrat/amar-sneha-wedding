@@ -384,3 +384,16 @@ if (daysEl && hoursEl && minsEl && secsEl) {
     updateCountdown();
     setInterval(updateCountdown, 1000);
 }
+
+// --- SMART MAP DIRECTIONS (APPLE MAPS ON iOS, GOOGLE MAPS ELSEWHERE) ---
+
+const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+document.querySelectorAll('.map-direction-btn').forEach((btn) => {
+    const lat = btn.dataset.lat;
+    const lng = btn.dataset.lng;
+    if (lat && lng && isIOS) {
+        btn.href = `https://maps.apple.com/?daddr=${lat},${lng}`;
+    }
+});
