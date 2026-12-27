@@ -113,3 +113,17 @@
     transform: scale(1.08);
     border-color: #d4af37;
 }
+
+/* Gentle Float for Ganesh Ji */
+@keyframes ganesh-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.ganesh-float {
+    animation: ganesh-float 4s ease-in-out infinite;
+}

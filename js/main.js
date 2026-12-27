@@ -350,3 +350,37 @@ if (openGalleryCard && galleryModal) {
         if (e.key === 'ArrowRight') showGalleryImage(currentGalleryIndex + 1);
     });
 }
+
+// --- WEDDING COUNTDOWN ---
+
+const daysEl = document.getElementById('countdownDays');
+const hoursEl = document.getElementById('countdownHours');
+const minsEl = document.getElementById('countdownMins');
+const secsEl = document.getElementById('countdownSecs');
+
+if (daysEl && hoursEl && minsEl && secsEl) {
+    const weddingDate = new Date('2027-02-22T19:00:00+05:30').getTime();
+
+    function updateCountdown() {
+        const diff = weddingDate - Date.now();
+        if (diff <= 0) {
+            daysEl.textContent = '00';
+            hoursEl.textContent = '00';
+            minsEl.textContent = '00';
+            secsEl.textContent = '00';
+            return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minsEl.textContent = String(mins).padStart(2, '0');
+        secsEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+}
